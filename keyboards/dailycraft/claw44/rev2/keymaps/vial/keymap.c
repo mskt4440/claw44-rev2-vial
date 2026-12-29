@@ -1,56 +1,94 @@
-// Copyright 2026 claw44 vial keymap contributors
-// SPDX-License-Identifier: GPL-2.0-or-later
+/*
+Copyright 2012 Jun Wako <wakojun@gmail.com>
+Copyright 2015 Jack Humbert
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 2 of the License, or
+(at your option) any later version.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
 
 #include QMK_KEYBOARD_H
 
+// Each layer gets a name for readability, which is then used in the keymap matrix below.
+// The underscores don't mean anything - you can have a layer called STUFF or any other name.
+// Layer names don't all need to be of the same length, obviously, and you can also skip them
+// entirely and just use numbers.
+
 enum layer_number {
-    _BASE = 0,
-    _SYMBOL,
-    _NUMBER,
-    _FUNCTION,
+    _QWERTY = 0,
+    _RAISE,
+    _LOWER,
+    _ADJUST,
 };
 
-// Plain keymap following the reference procedure (no mod-taps, no combos).
-//   right U=RALT_T  J=RGUI_T  M=RCTL_T  H=RSFT_T   (Y, N are plain)
-// LAYOUT order: left row (outer -> inner), right row (inner -> outer).
-// The 2 keys between halves on rows 2-3 are the optional extra keys (unpopulated).
-// clang-format off
+#define KC_L_SPC LT(_LOWER, KC_SPC)  // lower
+#define KC_R_ENT LT(_RAISE, KC_ENT)  // raise
+#define KC_G_JA LGUI_T(KC_LNG1)     // cmd or win
+#define KC_G_EN LGUI_T(KC_LNG2)     // cmd or win
+#define KC_C_BS LCTL_T(KC_BSPC)      // ctrl
+#define KC_A_DEL ALT_T(KC_DEL)       // alt
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-    [_BASE] = LAYOUT(
-        KC_ESCAPE,      KC_Q,    KC_W,    KC_E,    KC_R, KC_T,                                KC_Y,         KC_U, KC_I,     KC_O,    KC_P,     KC_BSLS,
-        KC_TAB, KC_A,    KC_S,    KC_D,    KC_F, KC_G, KC_NO,   KC_NO,         KC_H, KC_J, KC_K,     KC_L,    KC_SCLN,  KC_QUOTE,
-        KC_LSFT,  KC_Z,    KC_X,    KC_C,    KC_V, KC_B,         KC_NO,   KC_NO,         KC_N,         KC_M, KC_COMMA, KC_DOT,  KC_SLASH, KC_ENTER,
-                                 KC_LALT, KC_LGUI, KC_SPACE, KC_SPACE,                 KC_BSPC, KC_BSPC, KC_ESCAPE, KC_NO
+    [_QWERTY] = LAYOUT(
+    //,--------+--------+--------+--------+--------+--------.                 ,--------+---------+--------+---------+--------+--------.
+       KC_ESC , KC_Q   , KC_W   , KC_E   , KC_R   , KC_T   ,                   KC_Y   , KC_U    , KC_I   , KC_O    , KC_P   , KC_MINS,
+    //|--------+--------+--------+--------+--------+--------|                 |--------+---------+--------+---------+--------+--------|
+       KC_TAB , KC_A   , KC_S   , KC_D   , KC_F   , KC_G   , KC_BSPC, KC_BSPC, KC_H   , KC_J    , KC_K   , KC_L    , KC_SCLN, KC_QUOT,
+    //|--------+--------+--------+--------+--------+--------|                 |--------+---------+--------+---------+--------+--------|
+       KC_LSFT, KC_Z   , KC_X   , KC_C   , KC_V   , KC_B   , KC_DEL , KC_DEL , KC_N   , KC_M    , KC_COMM, KC_DOT  , KC_SLSH, KC_RSFT,
+    //`--------+--------+--------+--------+--------+--------/                 \--------+---------+--------+---------+--------+--------'
+                        KC_A_DEL, KC_G_EN, KC_L_SPC,KC_C_BS,                   KC_C_BS, KC_R_ENT, KC_G_JA, KC_A_DEL
+    //                `----------+--------+--------+--------'                 `--------+---------+--------+---------'
     ),
-    [_SYMBOL] = LAYOUT(
-        LSFT(KC_GRAVE), LSFT(KC_1), LSFT(KC_2), LSFT(KC_3), LSFT(KC_4), LSFT(KC_5),                   LSFT(KC_LBRC),  LSFT(KC_RBRC), _______,        _______,        _______,        LSFT(KC_BSLS),
-        _______,        LSFT(KC_6), LSFT(KC_7), LSFT(KC_8), LSFT(KC_9), LSFT(KC_0), _______, _______, KC_LBRC,        KC_RBRC,       KC_MINUS,       KC_EQUAL,       LSFT(KC_SCLN),  LSFT(KC_QUOTE),
-        _______,        _______,    _______,    _______,    _______,    _______,    _______, _______, LSFT(KC_COMMA), LSFT(KC_DOT),  LSFT(KC_MINUS), LSFT(KC_EQUAL), LSFT(KC_SLASH), _______,
-                                    _______,    _______,    _______,    _______,                      _______,        MO(3),         _______,        _______
+
+    [_RAISE] = LAYOUT(
+    //,--------+--------+--------+--------+--------+--------.                 ,--------+--------+--------+--------+--------+--------.
+       _______, KC_BSLS, KC_CIRC, KC_EXLM, KC_AMPR, KC_PIPE,                   KC_AT  , KC_EQL , KC_PLUS, KC_ASTR, KC_PERC, KC_MINS,
+    //|--------+--------+--------+--------+--------+--------|                 |--------+--------+--------+--------+--------+--------|
+       KC_LPRN, KC_HASH, KC_DLR , KC_DQT , KC_QUOT, KC_TILD, _______, _______, KC_LEFT, KC_DOWN,  KC_UP , KC_RGHT, KC_GRV , KC_RPRN,
+    //|--------+--------+--------+--------+--------+--------|                 |--------+--------+--------+--------+--------+--------|
+       _______, _______, _______, _______, KC_LCBR, KC_LBRC, _______, _______, KC_RBRC, KC_RCBR, _______, _______, _______, _______,
+    //`--------+--------+--------+--------+--------+--------/                 \--------+--------+--------+--------+--------+--------'
+                         _______, _______, _______, _______,                   _______, _______, _______, QK_BOOT
+    //                  `--------+--------+--------+--------'                 `--------+--------+--------+--------'
     ),
-    [_NUMBER] = LAYOUT(
-        KC_GRAVE, KC_1,    KC_2,    KC_3,    KC_4,       KC_5,                         _______, _______, _______, _______,  _______, LCTL(LGUI(KC_Q)),
-        _______,  KC_6,    KC_7,    KC_8,    KC_9,       KC_0,    _______, _______,    KC_LEFT, KC_DOWN, KC_UP,   KC_RIGHT, _______, _______,
-        _______,  _______, _______, _______, SGUI(KC_4), _______, _______, _______,    KC_HOME, KC_PGDN, KC_PGUP, KC_END,   _______, RSFT(KC_ENTER),
-                           _______, _______, MO(3),      _______,                      _______, _______, _______, _______
+
+    [_LOWER] = LAYOUT(
+    //,--------+--------+--------+--------+--------+--------.                 ,--------+--------+--------+--------+--------+--------.
+       KC_F1  , KC_F2  , KC_F3  , KC_F4  , KC_F5  , KC_F6  ,                   _______, KC_EQL , KC_PLUS, KC_ASTR, KC_PERC, KC_MINS,
+    //|--------+--------+--------+--------+--------+--------|                 |--------+--------+--------+--------+--------+--------|
+       _______, KC_1   , KC_2   , KC_3   , KC_4   , KC_5   , _______, _______, KC_6   , KC_7   , KC_8   , KC_9   , KC_0   , _______,
+    //|--------+--------+--------+--------+--------+--------|                 |--------+--------+--------+--------+--------+--------|
+       KC_F7  , KC_F8  , KC_F9  , KC_F10 , KC_F11 , KC_F12 , _______, _______, _______, _______, KC_COMM, KC_DOT , KC_SLSH, _______,
+    //`--------+--------+--------+--------+--------+--------/                 \--------+--------+--------+--------+--------+--------'
+                       QK_BOOT  , _______, _______, _______,                   _______, _______, _______, _______
+    //                  `--------+--------+--------+--------'                 `--------+--------+--------+--------'
     ),
-    [_FUNCTION] = LAYOUT(
-        KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,                       _______, KC_VOLD,    KC_VOLU,    KC_MUTE,    _______,    _______,
-        KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  _______, _______,   SGUI(KC_H), SGUI(KC_J), SGUI(KC_K), SGUI(KC_L), _______, _______,
-        _______, _______, _______, _______, _______, _______, _______, _______,   _______,    _______,    _______,    _______,    _______, _______,
-                          _______, _______, _______, _______,                     _______, _______,    _______,    _______
+
+    [_ADJUST] = LAYOUT(
+    //,--------+--------+--------+--------+--------+--------.                     ,--------+--------+--------+--------+--------+--------.
+        _______, _______, _______, _______, _______, _______,                       _______, _______, _______, _______, _______, _______,
+    //|--------+--------+--------+--------+--------+--------|                     |--------+--------+--------+--------+--------+--------|
+        _______, _______, _______, _______, _______, _______,  _______, _______,    _______, _______, _______, _______, _______, _______,
+    //|--------+--------+--------+--------+--------+--------|                     |--------+--------+--------+--------+--------+--------|
+        _______, _______, _______, _______, _______, _______,  _______, _______,    _______, _______, _______, _______, _______, _______,
+    //`--------+--------+--------+--------+--------+--------/                     \--------+--------+--------+--------+--------+--------'
+                          _______, _______, _______, _______,                       _______, _______, _______, _______
+    //                  `--------+--------+--------+--------'                     `--------+--------+--------+--------'
     ),
 };
-// clang-format on
 
 #ifdef ENCODER_MAP_ENABLE
-// Encoders are an unpopulated option on this build; kept so that the matrix/encoder
-// shape matches the previous firmware and its .vil can be restored by Vial.
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
-    [_BASE]     = { ENCODER_CCW_CW(KC_NO, KC_NO),     ENCODER_CCW_CW(KC_NO, KC_NO),     ENCODER_CCW_CW(KC_NO, KC_NO),     ENCODER_CCW_CW(KC_NO, KC_NO)     },
-    [_SYMBOL]   = { ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______) },
-    [_NUMBER]   = { ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______) },
-    [_FUNCTION] = { ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______) },
+    [0] =   { ENCODER_CCW_CW(KC_NO, KC_NO),     ENCODER_CCW_CW(KC_NO, KC_NO)      },
+    [1] =   { ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______)  },
+    [2] =   { ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______)  },
+    [3] =   { ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______)  }
 };
 #endif
-
