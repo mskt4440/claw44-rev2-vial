@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include QMK_KEYBOARD_H
-#include "dynamic_keymap.h"
-#include "vial.h"
 
 enum layer_number {
     _BASE = 0,
@@ -12,18 +10,17 @@ enum layer_number {
     _FUNCTION,
 };
 
-// Base layer home-row mods (inner two columns of each half):
-//   left  R=LALT_T  F=LGUI_T  V=LCTL_T  G=LSFT_T   (T, B are plain)
+// Plain keymap following the reference procedure (no mod-taps, no combos).
 //   right U=RALT_T  J=RGUI_T  M=RCTL_T  H=RSFT_T   (Y, N are plain)
 // LAYOUT order: left row (outer -> inner), right row (inner -> outer).
 // The 2 keys between halves on rows 2-3 are the optional extra keys (unpopulated).
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
-        KC_ESCAPE,      KC_Q,    KC_W,    KC_E,    LALT_T(KC_R), KC_T,                                KC_Y,         RALT_T(KC_U), KC_I,     KC_O,    KC_P,     KC_BSLS,
-        LCTL_T(KC_TAB), KC_A,    KC_S,    KC_D,    LGUI_T(KC_F), LSFT_T(KC_G), KC_NO,   KC_NO,         RSFT_T(KC_H), RGUI_T(KC_J), KC_K,     KC_L,    KC_SCLN,  KC_QUOTE,
-        OSM(MOD_LSFT),  KC_Z,    KC_X,    KC_C,    LCTL_T(KC_V), KC_B,         KC_NO,   KC_NO,         KC_N,         RCTL_T(KC_M), KC_COMMA, KC_DOT,  KC_SLASH, RALT_T(KC_ENTER),
-                                 KC_LALT, KC_LGUI, LT(1, KC_SPACE), LCTL_T(KC_SPACE),                 LCTL_T(KC_BSPC), LT(2, KC_BSPC), RSFT_T(KC_ESCAPE), KC_NO
+        KC_ESCAPE,      KC_Q,    KC_W,    KC_E,    KC_R, KC_T,                                KC_Y,         KC_U, KC_I,     KC_O,    KC_P,     KC_BSLS,
+        KC_TAB, KC_A,    KC_S,    KC_D,    KC_F, KC_G, KC_NO,   KC_NO,         KC_H, KC_J, KC_K,     KC_L,    KC_SCLN,  KC_QUOTE,
+        KC_LSFT,  KC_Z,    KC_X,    KC_C,    KC_V, KC_B,         KC_NO,   KC_NO,         KC_N,         KC_M, KC_COMMA, KC_DOT,  KC_SLASH, KC_ENTER,
+                                 KC_LALT, KC_LGUI, KC_SPACE, KC_SPACE,                 KC_BSPC, KC_BSPC, KC_ESCAPE, KC_NO
     ),
     [_SYMBOL] = LAYOUT(
         LSFT(KC_GRAVE), LSFT(KC_1), LSFT(KC_2), LSFT(KC_3), LSFT(KC_4), LSFT(KC_5),                   LSFT(KC_LBRC),  LSFT(KC_RBRC), _______,        _______,        _______,        LSFT(KC_BSLS),
@@ -57,36 +54,3 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 };
 #endif
 
-// Firmware-embedded default combos.
-// Vial keeps combos in EEPROM, so these are written into combo slots 0 and 1
-// whenever the dynamic keymap is reset (first boot, every new flash, EE_CLR).
-// The inputs are the mod-tap keycodes that are actually on the base layer;
-// editing these slots in the Vial GUI (or loading an older .vil) replaces them.
-static const vial_combo_entry_t default_combos[] = {
-    { .input = { KC_D, LGUI_T(KC_F), COMBO_END, COMBO_END }, .output = KC_LNG1 },
-    { .input = { RGUI_T(KC_J), KC_K, COMBO_END, COMBO_END }, .output = KC_LNG2 },
-};
-_Static_assert(ARRAY_SIZE(default_combos) <= VIAL_COMBO_ENTRIES, "not enough Vial combo slots");
-
-static void load_default_combos(void) {
-    for (uint8_t i = 0; i < ARRAY_SIZE(default_combos); i++) {
-        dynamic_keymap_set_combo(i, &default_combos[i]);
-    }
-    // vial_init() already ran in keyboard_setup(); reload the combo table into RAM.
-    vial_init();
-}
-
-// Called by via_init() before it checks the EEPROM magic. Vial regenerates the magic
-// on every build, so a freshly flashed firmware always takes this path once.
-void via_init_kb(void) {
-    if (!via_eeprom_is_valid()) {
-        eeconfig_init_via();
-        load_default_combos();
-    }
-}
-
-// Called from eeconfig_init() (blank EEPROM, EE_CLR, bootmagic) after eeconfig_init_via().
-void eeconfig_init_user(void) {
-    eeconfig_update_user(0);
-    load_default_combos();
-}
