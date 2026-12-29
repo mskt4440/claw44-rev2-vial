@@ -37,6 +37,11 @@ details, Vial usage notes, and rebuild instructions.
 - The DF / JK combos (LANG1 / LANG2) are embedded in the firmware against
   mod-tap keycodes, because the Vial GUI cannot define combos on mod-tap
   keys. Do not edit combos in the Vial GUI; see the keymap readme.
-- Encoder definitions are kept even though this board has no encoders,
-  so that restoring a `.vil` backup in the Vial GUI does not fail.
-- Flashing resets the stored keymap/settings to the firmware defaults.
+- The encoder feature is disabled: this board has no encoders, and enabling
+  it makes the floating encoder pins falsely trigger, causing lag and
+  dropped keys.
+- Flashing does not clear the stored keymap/settings (EEPROM). Use Clear
+  EEPROM in Vial, or flash `flash_nuke.uf2` first, to return to the
+  firmware defaults.
+- CI builds against vial-qmk pinned to commit
+  `79feea235c0f3eb767671defff415f512e65ff92` (2025-07-29).
