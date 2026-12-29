@@ -20,8 +20,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
         KC_ESCAPE,      KC_Q,    KC_W,    KC_E,    KC_R,         LALT_T(KC_T),                                RALT_T(KC_Y), KC_U, KC_I,     KC_O,    KC_P,     KC_BSLS,
         LCTL_T(KC_TAB), KC_A,    KC_S,    KC_D,    KC_F,         LGUI_T(KC_G), KC_NO,   KC_NO,         RGUI_T(KC_H), KC_J, KC_K,     KC_L,    KC_SCLN,  KC_QUOTE,
-        OSM(MOD_LSFT),  KC_Z,    KC_X,    KC_C,    KC_V,         LCTL_T(KC_B),         KC_NO,   KC_NO,         RCTL_T(KC_N), KC_M, KC_COMMA, KC_DOT,  KC_SLASH, RALT_T(KC_ENTER),
-                                 KC_LALT, KC_LGUI, LT(1, KC_SPACE), LCTL_T(KC_SPACE),                 LCTL_T(KC_BSPC), LT(2, KC_BSPC), RSFT_T(KC_ESCAPE), KC_NO
+        KC_LSFT,  KC_Z,    KC_X,    KC_C,    KC_V,         LCTL_T(KC_B),         KC_NO,   KC_NO,         RCTL_T(KC_N), KC_M, KC_COMMA, KC_DOT,  KC_SLASH, RALT_T(KC_ENTER),
+                                 KC_LALT, KC_LGUI, KC_SPACE, LCTL_T(KC_SPACE),                 LCTL_T(KC_BSPC), KC_BSPC, RSFT_T(KC_ESCAPE), KC_NO
     ),
     [_SYMBOL] = LAYOUT(
         LSFT(KC_GRAVE), LSFT(KC_1), LSFT(KC_2), LSFT(KC_3), LSFT(KC_4), LSFT(KC_5),                   LSFT(KC_LBRC),  LSFT(KC_RBRC), _______,        _______,        _______,        LSFT(KC_BSLS),
