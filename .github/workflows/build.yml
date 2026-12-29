@@ -1,0 +1,52 @@
+name: Build firmware
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "keyboards/**"
+      - ".github/workflows/build.yml"
+  pull_request:
+    paths:
+      - "keyboards/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout this repository
+        uses: actions/checkout@v4
+        with:
+          path: claw44-rev2-vial
+
+      - name: Checkout vial-qmk
+        uses: actions/checkout@v4
+        with:
+          repository: vial-kb/vial-qmk
+          path: vial-qmk
+          submodules: recursive
+
+      - name: Overlay keyboard definition
+        run: cp -r claw44-rev2-vial/keyboards/* vial-qmk/keyboards/
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi
+          pipx install qmk
+
+      - name: Build
+        working-directory: vial-qmk
+        run: make dailycraft/claw44/rev2:vial
+
+      - name: Upload UF2
+        uses: actions/upload-artifact@v4
+        with:
+          name: dailycraft_claw44_rev2_vial
+          path: vial-qmk/dailycraft_claw44_rev2_vial.uf2
+          if-no-files-found: error
