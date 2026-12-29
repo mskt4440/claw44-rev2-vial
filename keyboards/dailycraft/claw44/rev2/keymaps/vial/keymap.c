@@ -18,9 +18,9 @@ enum layer_number {
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
-        KC_ESCAPE,      KC_Q,    KC_W,    KC_E,    LALT_T(KC_R), KC_T,                                KC_Y,         RALT_T(KC_U), KC_I,     KC_O,    KC_P,     KC_BSLS,
-        LCTL_T(KC_TAB), KC_A,    KC_S,    KC_D,    LGUI_T(KC_F), LSFT_T(KC_G), KC_NO,   KC_NO,         RSFT_T(KC_H), RGUI_T(KC_J), KC_K,     KC_L,    KC_SCLN,  KC_QUOTE,
-        OSM(MOD_LSFT),  KC_Z,    KC_X,    KC_C,    LCTL_T(KC_V), KC_B,         KC_NO,   KC_NO,         KC_N,         RCTL_T(KC_M), KC_COMMA, KC_DOT,  KC_SLASH, RALT_T(KC_ENTER),
+        KC_ESCAPE,      KC_Q,    KC_W,    KC_E,    KC_R,         LALT_T(KC_T),                                RALT_T(KC_Y), KC_U, KC_I,     KC_O,    KC_P,     KC_BSLS,
+        LCTL_T(KC_TAB), KC_A,    KC_S,    KC_D,    KC_F,         LGUI_T(KC_G), KC_NO,   KC_NO,         RGUI_T(KC_H), KC_J, KC_K,     KC_L,    KC_SCLN,  KC_QUOTE,
+        OSM(MOD_LSFT),  KC_Z,    KC_X,    KC_C,    KC_V,         LCTL_T(KC_B),         KC_NO,   KC_NO,         RCTL_T(KC_N), KC_M, KC_COMMA, KC_DOT,  KC_SLASH, RALT_T(KC_ENTER),
                                  KC_LALT, KC_LGUI, LT(1, KC_SPACE), LCTL_T(KC_SPACE),                 LCTL_T(KC_BSPC), LT(2, KC_BSPC), RSFT_T(KC_ESCAPE), KC_NO
     ),
     [_SYMBOL] = LAYOUT(
