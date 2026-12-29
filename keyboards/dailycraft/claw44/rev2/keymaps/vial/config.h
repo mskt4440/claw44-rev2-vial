@@ -13,3 +13,7 @@
 // Generic RP2040 Pro Micro boards ship with 4MB (W25Q32 class) QSPI flash.
 // The pico-sdk default is 2MB; place the wear-leveling EEPROM at the end of 4MB.
 #define WEAR_LEVELING_RP2040_FLASH_SIZE (4 * 1024 * 1024)
+
+// Generic RP2040 Pro Micro boards may not boot with the W25Q080 boot2;
+// use the generic 03h-read boot2 instead.
+#define RP2040_FLASH_GENERIC_03H
