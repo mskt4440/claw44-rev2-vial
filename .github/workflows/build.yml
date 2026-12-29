@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: vial-kb/vial-qmk
-          ref: 11deaf60b43235acc15aa7c8b1e901cba78503e6
+          ref: 79feea235c0f3eb767671defff415f512e65ff92
           path: vial-qmk
           submodules: recursive
 
