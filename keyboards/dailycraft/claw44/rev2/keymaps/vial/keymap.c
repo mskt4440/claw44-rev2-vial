@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include QMK_KEYBOARD_H
-#include "dynamic_keymap.h"
-#include "vial.h"
 
 enum layer_number {
     _BASE = 0,
@@ -57,36 +55,3 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 };
 #endif
 
-// Firmware-embedded default combos.
-// Vial keeps combos in EEPROM, so these are written into combo slots 0 and 1
-// whenever the dynamic keymap is reset (first boot, every new flash, EE_CLR).
-// The inputs are the mod-tap keycodes that are actually on the base layer;
-// editing these slots in the Vial GUI (or loading an older .vil) replaces them.
-static const vial_combo_entry_t default_combos[] = {
-    { .input = { KC_D, LGUI_T(KC_F), COMBO_END, COMBO_END }, .output = KC_LNG1 },
-    { .input = { RGUI_T(KC_J), KC_K, COMBO_END, COMBO_END }, .output = KC_LNG2 },
-};
-_Static_assert(ARRAY_SIZE(default_combos) <= VIAL_COMBO_ENTRIES, "not enough Vial combo slots");
-
-static void load_default_combos(void) {
-    for (uint8_t i = 0; i < ARRAY_SIZE(default_combos); i++) {
-        dynamic_keymap_set_combo(i, &default_combos[i]);
-    }
-    // vial_init() already ran in keyboard_setup(); reload the combo table into RAM.
-    vial_init();
-}
-
-// Called by via_init() before it checks the EEPROM magic. Vial regenerates the magic
-// on every build, so a freshly flashed firmware always takes this path once.
-void via_init_kb(void) {
-    if (!via_eeprom_is_valid()) {
-        eeconfig_init_via();
-        load_default_combos();
-    }
-}
-
-// Called from eeconfig_init() (blank EEPROM, EE_CLR, bootmagic) after eeconfig_init_via().
-void eeconfig_init_user(void) {
-    eeconfig_update_user(0);
-    load_default_combos();
-}
