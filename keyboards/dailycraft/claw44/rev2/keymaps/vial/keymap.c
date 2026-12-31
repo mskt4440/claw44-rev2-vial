@@ -12,18 +12,19 @@ enum layer_number {
     _FUNCTION,
 };
 
-// Base layer home-row mods (inner two columns of each half):
-//   left  R=LALT_T  F=LGUI_T  V=LCTL_T  G=LSFT_T   (T, B are plain)
-//   right U=RALT_T  J=RGUI_T  M=RCTL_T  H=RSFT_T   (Y, N are plain)
+// Base layer mods (inner two columns of each half; top row is plain so vowels
+// like U are not tap-hold keys):
+//   left  F=LGUI_T  G=LALT_T  V=LCTL_T  B=LSFT_T   (R, T are plain)
+//   right H=RALT_T  J=RGUI_T  N=RSFT_T  M=RCTL_T   (Y, U are plain)
 // LAYOUT order: left row (outer -> inner), right row (inner -> outer).
 // The 2 keys between halves on rows 2-3 are the optional extra keys (unpopulated).
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
-        KC_ESCAPE,      KC_Q,    KC_W,    KC_E,    LALT_T(KC_R), KC_T,                                KC_Y,         RALT_T(KC_U), KC_I,     KC_O,    KC_P,     KC_BSLS,
-        LCTL_T(KC_TAB), KC_A,    KC_S,    KC_D,    LGUI_T(KC_F), LSFT_T(KC_G), KC_NO,   KC_NO,         RSFT_T(KC_H), RGUI_T(KC_J), KC_K,     KC_L,    KC_SCLN,  KC_QUOTE,
-        OSM(MOD_LSFT),  KC_Z,    KC_X,    KC_C,    LCTL_T(KC_V), KC_B,         KC_NO,   KC_NO,         KC_N,         RCTL_T(KC_M), KC_COMMA, KC_DOT,  KC_SLASH, RALT_T(KC_ENTER),
-                                 KC_LALT, KC_LGUI, LT(1, KC_SPACE), LCTL_T(KC_SPACE),                 LCTL_T(KC_BSPC), LT(2, KC_BSPC), RSFT_T(KC_ESCAPE), KC_NO
+        KC_ESCAPE,      KC_Q,    KC_W,    KC_E,    KC_R,         KC_T,                                KC_Y,         KC_U,         KC_I,     KC_O,    KC_P,     KC_BSLS,
+        LCTL_T(KC_TAB), KC_A,    KC_S,    KC_D,    LGUI_T(KC_F), LALT_T(KC_G), KC_NO,   KC_NO,         RALT_T(KC_H), RGUI_T(KC_J), KC_K,     KC_L,    KC_SCLN,  KC_QUOTE,
+        OSM(MOD_LSFT),  KC_Z,    KC_X,    KC_C,    LCTL_T(KC_V), LSFT_T(KC_B), KC_NO,   KC_NO,         RSFT_T(KC_N), RCTL_T(KC_M), KC_COMMA, KC_DOT,  KC_SLASH, RALT_T(KC_ENTER),
+                                 KC_LALT, KC_LGUI, LT(1, KC_SPACE), LCTL_T(KC_SPACE),                 RCTL_T(KC_BSPC), LT(2, KC_BSPC), RSFT_T(KC_ESCAPE), KC_NO
     ),
     [_SYMBOL] = LAYOUT(
         LSFT(KC_GRAVE), LSFT(KC_1), LSFT(KC_2), LSFT(KC_3), LSFT(KC_4), LSFT(KC_5),                   LSFT(KC_LBRC),  LSFT(KC_RBRC), _______,        _______,        _______,        LSFT(KC_BSLS),
