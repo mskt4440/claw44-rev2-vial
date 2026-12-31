@@ -12,10 +12,11 @@ enum layer_number {
     _FUNCTION,
 };
 
-// Base layer mods (inner two columns of each half; top row is plain so vowels
-// like U are not tap-hold keys):
-//   left  F=LGUI_T  G=LALT_T  V=LCTL_T  B=LSFT_T   (R, T are plain)
-//   right H=RALT_T  J=RGUI_T  N=RSFT_T  M=RCTL_T   (Y, U are plain)
+// Base layer mods (home row inner two columns only; Ctrl is on the thumbs and
+// Shift on OSM/thumb, so the bottom row stays plain to avoid rolled-press
+// misfires like "mo" -> Ctrl+O):
+//   left  F=LGUI_T  G=LALT_T   (R, T, V, B are plain)
+//   right H=RALT_T  J=RGUI_T   (Y, U, N, M are plain)
 // LAYOUT order: left row (outer -> inner), right row (inner -> outer).
 // The 2 keys between halves on rows 2-3 are the optional extra keys (unpopulated).
 // clang-format off
@@ -23,7 +24,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
         KC_ESCAPE,      KC_Q,    KC_W,    KC_E,    KC_R,         KC_T,                                KC_Y,         KC_U,         KC_I,     KC_O,    KC_P,     KC_BSLS,
         LCTL_T(KC_TAB), KC_A,    KC_S,    KC_D,    LGUI_T(KC_F), LALT_T(KC_G), KC_NO,   KC_NO,         RALT_T(KC_H), RGUI_T(KC_J), KC_K,     KC_L,    KC_SCLN,  KC_QUOTE,
-        OSM(MOD_LSFT),  KC_Z,    KC_X,    KC_C,    LCTL_T(KC_V), LSFT_T(KC_B), KC_NO,   KC_NO,         RSFT_T(KC_N), RCTL_T(KC_M), KC_COMMA, KC_DOT,  KC_SLASH, RALT_T(KC_ENTER),
+        OSM(MOD_LSFT),  KC_Z,    KC_X,    KC_C,    KC_V,         KC_B,         KC_NO,   KC_NO,         KC_N,         KC_M,         KC_COMMA, KC_DOT,  KC_SLASH, RALT_T(KC_ENTER),
                                  KC_LALT, KC_LGUI, LT(1, KC_SPACE), LCTL_T(KC_SPACE),                 RCTL_T(KC_BSPC), LT(2, KC_BSPC), RSFT_T(KC_ESCAPE), KC_NO
     ),
     [_SYMBOL] = LAYOUT(
