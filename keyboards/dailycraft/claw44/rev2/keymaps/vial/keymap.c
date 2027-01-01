@@ -12,19 +12,18 @@ enum layer_number {
     _FUNCTION,
 };
 
-// Base layer home-row mods (index fingers carry Gui only; Ctrl/Alt/Shift sit
-// on the slower fingers to avoid rolled-press misfires):
-//   left  Tab=LCTL_T  A=LSFT_T  S=LALT_T  D=LCTL_T  F=LGUI_T   (G plain)
-//   right J=RGUI_T  K=RCTL_T  L=RALT_T  ;=RSFT_T               (H plain)
-// Top and bottom rows are plain.
+// Base layer bottom-row mods (home row stays plain; home-row mods caused
+// rolled-press misfires during Japanese input):
+//   left  Z=LSFT_T  X=LALT_T  C=LCTL_T  V=LGUI_T   (B plain)
+//   right M=RGUI_T  ,=RCTL_T  .=RALT_T  /=RSFT_T   (N plain)
 // LAYOUT order: left row (outer -> inner), right row (inner -> outer).
 // The 2 keys between halves on rows 2-3 are the optional extra keys (unpopulated).
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
         KC_ESCAPE,      KC_Q,    KC_W,    KC_E,    KC_R,         KC_T,                                KC_Y,         KC_U,         KC_I,     KC_O,    KC_P,     KC_BSLS,
-        LCTL_T(KC_TAB), LSFT_T(KC_A), LALT_T(KC_S), LCTL_T(KC_D), LGUI_T(KC_F), KC_G,    KC_NO,   KC_NO,         KC_H,         RGUI_T(KC_J), RCTL_T(KC_K), RALT_T(KC_L), RSFT_T(KC_SCLN), KC_QUOTE,
-        OSM(MOD_LSFT),  KC_Z,    KC_X,    KC_C,    KC_V,         KC_B,         KC_NO,   KC_NO,         KC_N,         KC_M,         KC_COMMA, KC_DOT,  KC_SLASH, KC_ENTER,
+        LCTL_T(KC_TAB), KC_A,    KC_S,    KC_D,    KC_F,         KC_G,         KC_NO,   KC_NO,         KC_H,         KC_J,         KC_K,         KC_L,         KC_SCLN,  KC_QUOTE,
+        OSM(MOD_LSFT),  LSFT_T(KC_Z), LALT_T(KC_X), LCTL_T(KC_C), LGUI_T(KC_V), KC_B,    KC_NO,   KC_NO,         KC_N,         RGUI_T(KC_M), RCTL_T(KC_COMMA), RALT_T(KC_DOT), RSFT_T(KC_SLASH), KC_ENTER,
                                  KC_LALT, KC_LGUI, LT(1, KC_SPACE), LCTL_T(KC_SPACE),                 RCTL_T(KC_BSPC), LT(2, KC_BSPC), RSFT_T(KC_ESCAPE), KC_NO
     ),
     [_SYMBOL] = LAYOUT(
@@ -65,8 +64,8 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 // The inputs are the mod-tap keycodes that are actually on the base layer;
 // editing these slots in the Vial GUI (or loading an older .vil) replaces them.
 static const vial_combo_entry_t default_combos[] = {
-    { .input = { LCTL_T(KC_D), LGUI_T(KC_F), COMBO_END, COMBO_END }, .output = KC_LNG1 },
-    { .input = { RGUI_T(KC_J), RCTL_T(KC_K), COMBO_END, COMBO_END }, .output = KC_LNG2 },
+    { .input = { KC_D, KC_F, COMBO_END, COMBO_END }, .output = KC_LNG1 },
+    { .input = { KC_J, KC_K, COMBO_END, COMBO_END }, .output = KC_LNG2 },
 };
 _Static_assert(ARRAY_SIZE(default_combos) <= VIAL_COMBO_ENTRIES, "not enough Vial combo slots");
 
